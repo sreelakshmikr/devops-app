@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head><title>My DevOps App</title></head>
+<body>
+  <h1>Faculty Internship DevOps Project</h1>
+  <ul id="list">Loading...</ul>
+  <script>
+    fetch('/api/items')
+      .then(r => r.json())
+      .then(data => {
+        document.getElementById('list').innerHTML =
+          data.map(i => `<li>${i.name}</li>`).join('');
+      })
+      .catch(() => document.getElementById('list').textContent = 'Backend not reachable');
+  </script>
+</body>
+</html>
