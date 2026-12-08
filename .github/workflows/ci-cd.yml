@@ -49,9 +49,9 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
             OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
-            docker network create appnet || true
-            docker pull ghcr.io/$OWNER/devops-backend:latest
-            docker pull ghcr.io/$OWNER/devops-frontend:latest
-            docker rm -f backend frontend || true
-            docker run -d --name backend --network appnet --restart unless-stopped ghcr.io/$OWNER/devops-backend:latest
-            docker run -d --name frontend --network appnet -p 80:80 --restart unless-stopped ghcr.io/$OWNER/devops-frontend:latest
+            sudo docker network create appnet || true
+            sudo docker pull ghcr.io/$OWNER/devops-backend:latest
+            sudo docker pull ghcr.io/$OWNER/devops-frontend:latest
+            sudo docker rm -f backend frontend || true
+            sudo docker run -d --name backend --network appnet --restart unless-stopped ghcr.io/$OWNER/devops-backend:latest
+            sudo docker run -d --name frontend --network appnet -p 80:80 --restart unless-stopped ghcr.io/$OWNER/devops-frontend:latest
